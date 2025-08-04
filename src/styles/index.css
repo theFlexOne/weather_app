@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+@import "./scrollbar-colors.css";
+
+
+
+@layer utilities {
+
+  /* For browsers that support `scrollbar-*` properties */
+  @supports (scrollbar-width: none) {
+    .scrollbar-hide {
+      scrollbar-width: none;
+    }
+  }
+
+  /* Otherwise, use `::-webkit-scrollbar-*` pseudo-elements */
+  @supports selector(::-webkit-scrollbar) {
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .bg-image-day {
+    background-image: url("../assets/images/bg_day.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-image-night {
+    background-image: url("../assets/images/bg_night.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .border-frosted {
+    border: var(--frosted-border);
+  }
+
+  .bg-uvi {
+    background: radial-gradient(circle at center,
+        var(--uv-color) 20%,
+        color-mix(in srgb, var(--uv-color) 80%, black) 100%);
+  }
+
+  .bg-aqi {
+    background: radial-gradient(circle at center,
+        var(--aqi-color) 20%,
+        color-mix(in srgb, var(--aqi-color) 80%, black) 100%);
+  }
+}
+
+@theme {
+  --frosted-background-color: rgba(35, 41, 49, 0.75);
+  --frosted-filter-blur: blur(4px);
+  --frosted-box-shadow: -4px 8px 15px -5px rgba(78, 78, 78, 0.6),
+    -9px 13px 20px -5px rgba(109, 103, 77, 0.6);
+  --frosted-border: 0.5px solid rgba(126, 126, 126, 0.7);
+  --frosted-border-highlight: 0.5px solid rgba(126, 126, 126, 1);
+
+  --color-frosty-50: #eff4fb;
+  --color-frosty-100: #dce6f5;
+  --color-frosty-200: #bdd1eb;
+  --color-frosty-300: #9ab9de;
+  --color-frosty-400: #79a1cd;
+  --color-frosty-500: #6a89ac;
+  --color-frosty-600: #5c7491;
+  --color-frosty-700: #4b5d74;
+  --color-frosty-800: #3b4858;
+  --color-frosty-900: #1d2631;
+  --color-frosty-950: #111821;
+
+  --color-frosty-alt: #7aa1cb;
+
+  --uv-color: #999999;
+  --aqi-color: #999999;
+}

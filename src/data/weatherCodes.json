@@ -1,0 +1,277 @@
+[
+  {
+    "code": 200,
+    "svgPath": "isolated-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 201,
+    "svgPath": "isolated-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 202,
+    "svgPath": "isolated-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 210,
+    "svgPath": "isolated-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 211,
+    "svgPath": "scattered-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 212,
+    "svgPath": "scattered-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 221,
+    "svgPath": "severe-thunderstorm",
+    "dayNight": false
+  },
+  {
+    "code": 230,
+    "svgPath": "scattered-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 231,
+    "svgPath": "scattered-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 232,
+    "svgPath": "scattered-thunderstorms",
+    "dayNight": true
+  },
+  {
+    "code": 300,
+    "svgPath": "rainy-1",
+    "dayNight": true
+  },
+  {
+    "code": 301,
+    "svgPath": "rainy-2",
+    "dayNight": true
+  },
+  {
+    "code": 302,
+    "svgPath": "rainy-3",
+    "dayNight": true
+  },
+  {
+    "code": 310,
+    "svgPath": "rainy-1",
+    "dayNight": true
+  },
+  {
+    "code": 311,
+    "svgPath": "rainy-2",
+    "dayNight": true
+  },
+  {
+    "code": 312,
+    "svgPath": "rainy-3",
+    "dayNight": true
+  },
+  {
+    "code": 313,
+    "svgPath": "rainy-2",
+    "dayNight": true
+  },
+  {
+    "code": 314,
+    "svgPath": "rainy-3",
+    "dayNight": true
+  },
+  {
+    "code": 321,
+    "svgPath": "rainy-2",
+    "dayNight": true
+  },
+  {
+    "code": 500,
+    "svgPath": "rainy-1",
+    "dayNight": true
+  },
+  {
+    "code": 501,
+    "svgPath": "rainy-2",
+    "dayNight": true
+  },
+  {
+    "code": 502,
+    "svgPath": "rainy-3",
+    "dayNight": true
+  },
+  {
+    "code": 503,
+    "svgPath": "rainy-3",
+    "dayNight": true
+  },
+  {
+    "code": 504,
+    "svgPath": "rainy-3",
+    "dayNight": true
+  },
+  {
+    "code": 511,
+    "svgPath": "hail",
+    "dayNight": false
+  },
+  {
+    "code": 520,
+    "svgPath": "rainy-1",
+    "dayNight": true
+  },
+  {
+    "code": 521,
+    "svgPath": "rainy-2",
+    "dayNight": true
+  },
+  {
+    "code": 522,
+    "svgPath": "rainy-3",
+    "dayNight": true
+  },
+  {
+    "code": 531,
+    "svgPath": "rainy-2",
+    "dayNight": true
+  },
+  {
+    "code": 600,
+    "svgPath": "snowy-1",
+    "dayNight": true
+  },
+  {
+    "code": 601,
+    "svgPath": "snowy-2",
+    "dayNight": true
+  },
+  {
+    "code": 602,
+    "svgPath": "snowy-3",
+    "dayNight": true
+  },
+  {
+    "code": 611,
+    "svgPath": "rain-and-snow-mix",
+    "dayNight": false
+  },
+  {
+    "code": 612,
+    "svgPath": "rain-and-snow-mix",
+    "dayNight": false
+  },
+  {
+    "code": 613,
+    "svgPath": "rain-and-snow-mix",
+    "dayNight": false
+  },
+  {
+    "code": 615,
+    "svgPath": "rain-and-snow-mix",
+    "dayNight": false
+  },
+  {
+    "code": 616,
+    "svgPath": "rain-and-snow-mix",
+    "dayNight": false
+  },
+  {
+    "code": 620,
+    "svgPath": "snowy-1",
+    "dayNight": true
+  },
+  {
+    "code": 621,
+    "svgPath": "snowy-2",
+    "dayNight": true
+  },
+  {
+    "code": 622,
+    "svgPath": "snowy-3",
+    "dayNight": true
+  },
+  {
+    "code": 701,
+    "svgPath": "fog",
+    "dayNight": true
+  },
+  {
+    "code": 711,
+    "svgPath": "haze",
+    "dayNight": true
+  },
+  {
+    "code": 721,
+    "svgPath": "haze",
+    "dayNight": true
+  },
+  {
+    "code": 731,
+    "svgPath": "haze",
+    "dayNight": true
+  },
+  {
+    "code": 741,
+    "svgPath": "fog",
+    "dayNight": true
+  },
+  {
+    "code": 751,
+    "svgPath": "haze",
+    "dayNight": true
+  },
+  {
+    "code": 761,
+    "svgPath": "haze",
+    "dayNight": true
+  },
+  {
+    "code": 762,
+    "svgPath": "haze",
+    "dayNight": true
+  },
+  {
+    "code": 771,
+    "svgPath": "haze",
+    "dayNight": true
+  },
+  {
+    "code": 781,
+    "svgPath": "tornado",
+    "dayNight": false
+  },
+  {
+    "code": 800,
+    "svgPath": "clear",
+    "dayNight": true
+  },
+  {
+    "code": 801,
+    "svgPath": "cloudy-1",
+    "dayNight": true
+  },
+  {
+    "code": 802,
+    "svgPath": "cloudy-2",
+    "dayNight": true
+  },
+  {
+    "code": 803,
+    "svgPath": "cloudy-3",
+    "dayNight": true
+  },
+  {
+    "code": 804,
+    "svgPath": "cloudy",
+    "dayNight": false
+  }
+]

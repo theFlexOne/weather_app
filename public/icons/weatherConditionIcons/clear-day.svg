@@ -1,0 +1,70 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 184 184"
+  preserveAspectRatio="xMidYMid meet"
+  fill="none"
+>
+  <style>
+    <![CDATA[
+    @keyframes am-weather-sun {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .am-weather-sun {
+      animation: am-weather-sun 9s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes am-weather-sun-shiny {
+      0% {
+        stroke-dasharray: 3px 10px;
+        stroke-dashoffset: 0px;
+      }
+      50% {
+        stroke-dasharray: 0.1px 10px;
+        stroke-dashoffset: -1px;
+      }
+      100% {
+        stroke-dasharray: 3px 10px;
+        stroke-dashoffset: 0px;
+      }
+    }
+
+    .am-weather-sun-shiny rect {
+      animation: am-weather-sun-shiny 2s linear infinite;
+    }
+    ]]>
+  </style>
+
+  <g class="am-weather-sun" fill="#FEA52A">
+    <!-- Center circle -->
+    <circle cx="92" cy="92" r="50" />
+
+    <!-- Sun rays (with shimmer animation) -->
+    <g class="am-weather-sun-shiny">
+      <!-- Horizontal bar group -->
+      <g id="horizontal-bars">
+        <rect x="1" y="86" width="30" height="12" rx="6" />
+        <rect x="152" y="86" width="30" height="12" rx="6" />
+      </g>
+
+      <!-- Vertical -->
+      <g transform="rotate(90 92 92)">
+        <use href="#horizontal-bars" />
+      </g>
+
+      <!-- Diagonals -->
+      <g transform="rotate(45 92 92)">
+        <use href="#horizontal-bars" />
+      </g>
+      <g transform="rotate(-45 92 92)">
+        <use href="#horizontal-bars" />
+      </g>
+    </g>
+  </g>
+</svg>

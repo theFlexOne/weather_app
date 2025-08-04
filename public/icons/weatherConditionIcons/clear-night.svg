@@ -1,0 +1,79 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 185 185" fill="none"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+    <![CDATA[
+    @keyframes am-weather-moon {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      50% {
+        transform: rotate(15deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    .am-weather-moon {
+      animation: am-weather-moon 6s linear infinite;
+      transform-origin: 92.5px 92.5px;
+      /* center of canvas */
+    }
+
+    @keyframes am-weather-moon-star-1 {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .am-weather-moon-star-1 {
+      animation: am-weather-moon-star-1 5s linear 3s 1;
+    }
+
+    @keyframes am-weather-moon-star-2 {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .am-weather-moon-star-2 {
+      animation: am-weather-moon-star-2 4s linear 5s 1;
+    }
+    ]]>
+  </style>
+
+  <g clip-path="url(#clip0_2025_1785)">
+    <!-- Star 1 -->
+    <path class="am-weather-moon-star-1"
+      d="M0 13.5009L9.36709 9.00059L14.0506 0L19.5148 9.00059L28.8819 13.5009L19.5148 18.7512L14.0506 27.7518L9.36709 18.7512L0 13.5009Z"
+      fill="#FFA500" />
+
+    <!-- Star 2 -->
+    <path class="am-weather-moon-star-2"
+      d="M156.118 91.0702L165.485 86.5699L170.169 77.5693L175.633 86.5699L185 91.0702L175.633 96.3206L170.169 105.321L165.485 96.3206L156.118 91.0702Z"
+      fill="#FFA500" />
+
+    <!-- Moon -->
+    <g class="am-weather-moon">
+      <path
+        d="M103.053 89.957C97.6704 59.9632 109.888 31.2269 132.579 12.4418C118.615 7.24274 103.691 6.3765 88.5054 8.89263C42.1045 16.5808 10.6866 59.3501 18.6878 103.936C26.689 148.521 71.1998 178.71 117.601 171.021C132.786 168.505 146.401 162.076 157.892 153.494C130.109 143.906 108.436 119.951 103.053 89.957Z"
+        fill="#FFA500" stroke="#FFA500" stroke-width="1.6" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <defs>
+    <clipPath id="clip0_2025_1785">
+      <rect width="185" height="185" fill="white" />
+    </clipPath>
+  </defs>
+</svg>
