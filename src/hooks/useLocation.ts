@@ -1,10 +1,16 @@
 import { useState, useCallback, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-import useTimeZone from "./useTimeZone";
-import type { LocationData } from "../types/mainTypes";
+import useTimezone from "./useTimezone";
+import type {
+  Coord,
+  LocationAddress,
+  LocationData,
+  LocationTime,
+  SystemOfMeasurement,
+} from "../types/mainTypes";
 import type { GeneralLocationData } from "../types/miscTypes";
-import type { GeocodingResult } from "../types/api/googleGeocode";
+import type { GeocodingResult } from "../types/api/googleApi/googleGeocode";
 import {
   mapGeneralLocationDataToLocationData,
   mapGeocodingResultToLocationData,
@@ -13,37 +19,31 @@ import { IMPERIAL_COUNTRIES } from "../constants";
 
 const GEOCODING_URL = import.meta.env.VITE_GOOGLE_GEOCODING_API_URL;
 
-export default function useLocation(): {
-  location: LocationData | null;
-  setLocationByUserIp: () => Promise<void>;
-  setLocationByAddress: (address: string) => Promise<void>;
-} {
+export default function useLocation(): UseLocationReturn {
   const queryClient = useQueryClient();
-  const [activeLocation, setActiveLocation] = useState<LocationData | null>(
-    null
-  );
-  const { timeZone } = useTimeZone(
+
+  const [activeLocation, setActiveLocation] =
+    useState<Partial<LocationData> | null>(null);
+
+  const { timezone } = useTimezone(
     activeLocation?.coords?.lat || 0,
     activeLocation?.coords?.lon || 0
   );
 
-  function saveLocation(data: GeocodingResult | GeneralLocationData) {
-    const locationData: LocationData = (data as GeocodingResult)
-      .address_components
-      ? mapGeocodingResultToLocationData(data as GeocodingResult)
-      : mapGeneralLocationDataToLocationData(data as GeneralLocationData);
-
+  function updateLocation(locationData: Partial<LocationData>) {
     localStorage.setItem("location", JSON.stringify(locationData));
     setActiveLocation(locationData);
   }
 
   const setLocationByUserIp = useCallback(async () => {
-    const generalLocation = await queryClient.fetchQuery({
+    const generalLocationData = await queryClient.fetchQuery({
       queryKey: ["generalLocation"],
       queryFn: ({ signal }: { signal: AbortSignal }) =>
         fetchGeneralLocationData(signal),
+      staleTime: 1000 * 60 * 10,
     });
-    saveLocation(generalLocation);
+    const locationData = buildLocationDataFromApiResponse(generalLocationData);
+    updateLocation(locationData);
   }, [queryClient]);
 
   const setLocationByAddress = useCallback(
@@ -53,21 +53,19 @@ export default function useLocation(): {
         queryFn: ({ signal }: { signal: AbortSignal }) =>
           fetchGeocodingData(address, signal),
       });
-      saveLocation(geocodingResults);
+      const locationData = buildLocationDataFromApiResponse(geocodingResults);
+      console.log("locationData", locationData);
+
+      updateLocation(locationData);
     },
     [queryClient]
   );
 
-  const location: LocationData | null = activeLocation && {
-    ...activeLocation,
-    timeZone,
-    systemOfMeasurement: IMPERIAL_COUNTRIES.includes(
-      (activeLocation?.address?.country?.shortName ||
-        "") as (typeof IMPERIAL_COUNTRIES)[0]
-    )
-      ? "imperial"
-      : "metric",
-  };
+  const location: LocationData | null =
+    (activeLocation &&
+      timezone &&
+      buildFinalLocationFromData(activeLocation, timezone)) ??
+    null;
 
   useEffect(() => {
     const storedLocation = localStorage.getItem("location");
@@ -113,3 +111,51 @@ async function fetchGeocodingData(
   }
   return response.data.results.at(0);
 }
+
+function buildLocationDataFromApiResponse(
+  apiData: GeocodingResult | GeneralLocationData
+): {
+  address: LocationAddress;
+  coords: Coord;
+  ip?: string;
+} {
+  let data: {
+    address: LocationAddress;
+    coords: Coord;
+    ip?: string;
+  };
+
+  if ((apiData as GeocodingResult).address_components) {
+    data = mapGeocodingResultToLocationData(apiData as GeocodingResult);
+  } else {
+    data = mapGeneralLocationDataToLocationData(apiData as GeneralLocationData);
+  }
+  return data;
+}
+function buildFinalLocationFromData(
+  activeLocation: Partial<LocationData>,
+  timezone: LocationTime
+): LocationData | null {
+  return {
+    address: activeLocation.address!,
+    coords: activeLocation.coords!,
+    time: timezone,
+    ip: activeLocation?.ip,
+    systemOfMeasurement: getSystemOfMeasurement(activeLocation?.address),
+  };
+}
+function getSystemOfMeasurement(
+  address: LocationAddress | undefined
+): SystemOfMeasurement {
+  return IMPERIAL_COUNTRIES.includes(
+    (address?.country?.shortName || "") as (typeof IMPERIAL_COUNTRIES)[0]
+  )
+    ? "imperial"
+    : "metric";
+}
+
+type UseLocationReturn = {
+  location: LocationData | null;
+  setLocationByUserIp: () => Promise<void>;
+  setLocationByAddress: (address: string) => Promise<void>;
+};

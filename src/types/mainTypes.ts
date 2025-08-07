@@ -1,18 +1,23 @@
-import type { Data as OneCallData, Weather } from "./api/openWeatherMapOneCall";
+import type {
+  Data as OneCallData,
+  Weather,
+} from "./api/openWeatherMap/openWeatherMapOneCall";
 
 export type WeatherData = {
   overview: WeatherOverview | null;
 };
 
 export type WeatherOverview = {
-  current: CurrentWeather;
-  minutely: MinutelyWeather[];
-  hourly: CurrentWeather[];
-  daily: DailyWeather[];
+  current: CurrentForecast;
+  minutely: MinutelyForecast[];
+  hourly: HourlyForecast;
+  daily: DailyForecast[];
   alerts: WeatherAlert[];
 };
 
-export type CurrentWeather = {
+export type HourlyForecast = CurrentForecast[];
+
+export type CurrentForecast = {
   dt: DateTime;
   sunrise?: DateTime;
   sunset?: DateTime;
@@ -30,10 +35,10 @@ export type CurrentWeather = {
   wind_gust?: number;
   pop?: number;
 };
-export type MinutelyWeather = Omit<OneCallData["minutely"], "dt"> & {
+export type MinutelyForecast = Omit<OneCallData["minutely"], "dt"> & {
   dt: DateTime;
 };
-export type DailyWeather = {
+export type DailyForecast = {
   dt: DateTime;
   sunrise: DateTime;
   sunset: DateTime;
@@ -55,15 +60,14 @@ export type DailyWeather = {
   uvi: number;
   rain?: number;
 };
-export type WeatherAlert = OneCallData["alerts"];
+export type WeatherAlert = OneCallData["alerts"][0];
 
 export type LocationData = {
   address: LocationAddress;
   coords: Coord;
-  time?: LocationTime;
+  time: LocationTime;
   ip?: string;
-  timeZone?: string;
-  systemOfMeasurement?: SystemOfMeasurement;
+  systemOfMeasurement: SystemOfMeasurement;
 };
 
 export type LocationAddress = {
@@ -83,8 +87,8 @@ export type Coord = {
 };
 
 export type LocationTime = {
-  timezone: string;
-  utc_offset: string;
+  timezoneId: string;
+  dstOffset: number;
 };
 
 export type DateTime = {
@@ -94,7 +98,7 @@ export type DateTime = {
   time: string;
   dayLong: string;
   dayShort: string;
-  dayPeriod: string;
+  dayPeriod?: string;
   hour: string;
 };
 
@@ -130,5 +134,10 @@ export type PollenTypeData = {
 };
 
 export type HexColor = RegexMatchedString<"^#[0-9A-Fa-f]{6}$">;
+
+export type UseQueryFetchOptions = {
+  signal: AbortSignal;
+  [key: string]: unknown;
+};
 
 type RegexMatchedString<Pattern extends string> = string & { __brand: Pattern };

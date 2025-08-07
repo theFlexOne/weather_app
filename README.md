@@ -1,69 +1,123 @@
-# React + TypeScript + Vite
+THIS FILE IS AUTO-GENERATED
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Weather App
 
-Currently, two official plugins are available:
+**Live weather & forecast built with React, TypeScript, and Vite.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A modern weather dashboard featuring current conditions, hourly forecast, air quality, pollen levels, and more—powered by the OpenWeatherMap API and Google Places Autocomplete.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Features
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 🌤️ Real-time weather conditions (temperature, humidity, dew point, wind, etc.)
+- 🕓 Hourly forecast (up to 14 hours)
+- 🌫️ Air Quality Index (1–5)
+- 🌾 Pollen levels (grass, tree, weed)
+- 📍 Auto-location detection by IP
+- 🔍 Location search with Google Places autocomplete
+- 🧠 (Planned) AI-generated weather summaries using GROQ
+- 🧭 UV index, cloud cover, sun & moon data (coming soon)
+- 🌈 Custom scrollbar and dynamic background support
+- ⚛️ Built with: React, TypeScript, TailwindCSS, TanStack Query, Vite
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🧑‍💻 Installation
+
+Clone the repo and install dependencies:
+
+```bash
+git clone https://github.com/theFlexOne/weather_app.git
+cd weather_app
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then run the app locally:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the root with the following values:
+
+```env
+VITE_OPEN_WEATHER_MAP_API_ONE_CALL_URL=https://api.openweathermap.org/data/3.0/onecall
+VITE_OPEN_WEATHER_MAP_API_AIR_POLLUTION_URL=https://api.openweathermap.org/data/2.5/air_pollution
+VITE_OPEN_WEATHER_MAP_API_KEY=your_openweathermap_api_key
+
+VITE_GOOGLE_PLACES_AUTOCOMPLETE_URL=https://maps.googleapis.com/maps/api/place/autocomplete/json
+VITE_GOOGLE_GEOCODING_URL=https://maps.googleapis.com/maps/api/geocode/json
+VITE_GOOGLE_API_KEY=your_google_api_key
+
+VITE_GROQ_API_KEY=your_groq_api_key (optional, for AI summaries)
+```
+
+---
+
+## 🛠 Scripts
+
+| Script          | Purpose                                |
+| --------------- | -------------------------------------- |
+| `npm run dev`   | Start dev server with Vite             |
+| `npm run prod`  | Run Vite in production mode            |
+| `npm run build` | Build app (TypeScript + Vite)          |
+| `npm run lint`  | Run ESLint                             |
+| `npm run db`    | Start JSON server using `data/db.json` |
+
+Make sure you're using Node v24.5.0. You can ensure this with:
+
+```bash
+./scripts/nvmUse.sh
+```
+
+---
+
+## 📁 Folder Structure
+
+```
+src/
+  assets/         → Images & icons
+  components/     → Reusable UI and layout components
+  context/        → Weather context logic and providers
+  hooks/          → Custom hooks (weather, location, etc.)
+  styles/         → Tailwind and scrollbar styles
+  data/           → Static JSON like weather code mappings
+  types/          → TypeScript definitions
+  utils.ts        → Helpers (formatting, indexes, etc.)
+```
+
+---
+
+## 🧪 Notable Components
+
+- `<CurrentWeather />` – Displays all current metrics
+- `<HourlyForecast />` – Horizontally scrollable hourly forecast
+- `<WeatherConditionIcon />` – Handles SVG icon mapping via JSON
+- `<Header />` – Search bar, dark/light toggle, branding
+- `<DragScrollContainer />` – Horizontal drag-to-scroll behavior
+
+---
+
+## 📋 TODO
+
+- [ ] Daily forecast
+- [ ] AI weather summary using GROQ
+- [ ] Sun & Moon card
+- [ ] Theme toggle persistence
+
+---
+
+## 🪪 License
+
+⚠️ This project currently does **not** have an open-source license. Contact the author if you’d like to use it.
+
+---
+
+## 🤝 Contributing
+
+Contributions welcome! Open an issue or PR for feature ideas, bugs, or improvements.

@@ -1,23 +1,28 @@
 import type {
   GooglePollenAPIData,
   PollenTypeInfo,
-} from "@/types/api/googlePollen";
+} from "@/types/api/googleApi/googlePollen";
 import type { PollenData, PollenTypeData } from "@/types/mainTypes";
 import { rgbToHex } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-export default function usePollen(lat?: number, lon?: number) {
-  const { data, isPending, isError, error } =
+export default function usePollen(
+  lat?: number,
+  lon?: number,
+  externalSignal?: AbortSignal
+) {
+  const isAborted = externalSignal?.aborted;
+  const { data, isLoading, isError, error } =
     useQuery<GooglePollenAPIData | null>({
       queryKey: ["pollen", lat, lon],
       queryFn: ({ signal }: { signal: AbortSignal }) =>
         fetchPollen(lat, lon, signal),
-      enabled: !!lat && !!lon,
+      enabled: !!lat && !!lon && !isAborted,
     });
 
   return {
     pollen: data ? mapToPollenData(data) : null,
-    isLoading: isPending,
+    isLoading,
     isError,
     error,
   };

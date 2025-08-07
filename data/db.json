@@ -1893,12 +1893,12 @@
     ],
     "status": "OK"
   },
-  "timeZone": {
+  "timezone": {
     "dstOffset": 3600,
     "rawOffset": -21600,
     "status": "OK",
-    "timeZoneId": "America/Chicago",
-    "timeZoneName": "Central Daylight Time"
+    "timezoneId": "America/Chicago",
+    "timezoneName": "Central Daylight Time"
   },
   "airQuality": {
     "coord": {

@@ -5,14 +5,14 @@ import type {
   DateTime,
   LocationAddress,
   LocationAddressComponent,
-  LocationData,
   AlertSignal,
   HexColor,
+  Coord,
 } from "@/types/mainTypes";
 import type {
   AddressComponent,
   GeocodingResult,
-} from "@/types/api/googleGeocode";
+} from "@/types/api/googleApi/googleGeocode";
 import { WEATHER_CONDITIONS } from "@/constants";
 
 export function cn(...inputs: ClassValue[]) {
@@ -21,7 +21,11 @@ export function cn(...inputs: ClassValue[]) {
 
 export function mapGeneralLocationDataToLocationData(
   data: GeneralLocationData
-): LocationData {
+): {
+  address: LocationAddress;
+  coords: Coord;
+  ip?: string;
+} {
   return {
     address: buildAddressFromGeneralLocationData(data),
     coords: {
@@ -32,9 +36,10 @@ export function mapGeneralLocationDataToLocationData(
   };
 }
 
-export function mapGeocodingResultToLocationData(
-  data: GeocodingResult
-): LocationData {
+export function mapGeocodingResultToLocationData(data: GeocodingResult): {
+  address: LocationAddress;
+  coords: Coord;
+} {
   return {
     address: buildAddressFromGeocodingResults(data),
     coords: {
@@ -58,47 +63,20 @@ export function buildWeatherIconImgSrc(code: number, isDay?: boolean): string {
   return `/icons/weatherConditionIcons/${weatherCondition.svgPath}${fnSuffix}.svg`;
 }
 
-export function buildLocalDateTime(timeZone: string, milli?: number): DateTime {
+export function buildLocalDateTime(timezone: string, milli?: number): DateTime {
   if (milli) {
     while (milli.toString().length < 13) milli *= 10;
   }
   const dt = milli ? new Date(milli) : new Date();
+
   return {
     milli: dt.getTime(),
-    dateLong: new Intl.DateTimeFormat(navigator.language, {
-      timeZone,
-      dateStyle: "full",
-    }).format(dt),
-    dateShort: new Intl.DateTimeFormat(navigator.language, {
-      timeZone,
-      dateStyle: "short",
-    }).format(dt),
-    time: new Intl.DateTimeFormat(navigator.language, {
-      timeZone,
-      timeStyle: "short",
-    }).format(dt),
-    dayLong: new Intl.DateTimeFormat(navigator.language, {
-      timeZone,
-      weekday: "long",
-    }).format(dt),
-    dayShort: new Intl.DateTimeFormat(navigator.language, {
-      timeZone,
-      weekday: "short",
-    }).format(dt),
-    dayPeriod:
-      new Intl.DateTimeFormat(navigator.language, {
-        timeZone,
-        hourCycle: "h23",
-        hour: "numeric",
-        minute: "numeric",
-      })
-        .formatToParts(dt)
-        .find((part) => part.type === "dayPeriod")?.value || "",
-    hour: new Intl.DateTimeFormat(navigator.language, {
-      timeZone,
-      hour: "numeric",
-      hour12: true,
-    }).format(dt),
+    dateLong: formatDTWithTimezone(dt, { dateStyle: "long" }, timezone),
+    dateShort: formatDTWithTimezone(dt, { dateStyle: "short" }, timezone),
+    time: formatDTWithTimezone(dt, { timeStyle: "short" }, timezone),
+    dayLong: formatDTWithTimezone(dt, { weekday: "long" }, timezone),
+    dayShort: formatDTWithTimezone(dt, { weekday: "short" }, timezone),
+    hour: formatDTWithTimezone(dt, { hour: "numeric", hour12: true }, timezone),
   };
 }
 
@@ -280,4 +258,15 @@ function findCountryComponent(
     shortName: component?.short_name || "",
     longName: component?.long_name || "",
   };
+}
+
+function formatDTWithTimezone(
+  dt: Date,
+  options: Intl.DateTimeFormatOptions = {},
+  timezone?: string
+) {
+  return new Intl.DateTimeFormat(navigator.language, {
+    ...options,
+    timeZone: timezone,
+  }).format(dt);
 }

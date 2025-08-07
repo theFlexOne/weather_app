@@ -1,0 +1,48 @@
+@theme {
+  --frosted-background-color: rgba(35, 41, 49, 0.75);
+  --frosted-filter-blur: blur(4px);
+  --frosted-box-shadow: -4px 8px 15px -5px rgba(78, 78, 78, 0.6),
+    -9px 13px 20px -5px rgba(109, 103, 77, 0.6);
+  --frosted-border: 0.5px solid rgba(126, 126, 126, 0.7);
+  --frosted-border-highlight: 0.5px solid rgba(126, 126, 126, 1);
+
+  --color-frosty-50: #eff4fb;
+  --color-frosty-100: #dce6f5;
+  --color-frosty-200: #bdd1eb;
+  --color-frosty-300: #9ab9de;
+  --color-frosty-400: #79a1cd;
+  --color-frosty-500: #6a89ac;
+  --color-frosty-600: #5c7491;
+  --color-frosty-700: #4b5d74;
+  --color-frosty-800: #3b4858;
+  --color-frosty-900: #1d2631;
+  --color-frosty-950: #111821;
+
+  --color-frosty-alt: #7aa1cb;
+
+  --color-dandelion: oklch(78.124% 0.15006 83.771);
+  --color-dandelion-50: oklch(96.754% 0.02609 90.096);
+  --color-dandelion-100: oklch(92.014% 0.06202 87.824);
+  --color-dandelion-200: oklch(88.68% 0.08792 87.947);
+  --color-dandelion-300: oklch(84.184% 0.12038 86.944);
+  --color-dandelion-400: oklch(80.567% 0.1398 85.568);
+  --color-dandelion-500: oklch(78.124% 0.15006 83.771);
+  --color-dandelion-600: oklch(71.057% 0.14059 82.871);
+  --color-dandelion-700: oklch(59.122% 0.11623 82.901);
+  --color-dandelion-800: oklch(45.277% 0.08737 83.721);
+  --color-dandelion-900: oklch(34.542% 0.06443 84.094);
+  --color-dandelion-950: oklch(25.845% 0.04535 87.17);
+
+  --color-old-gold: oklch(74.584% 0.12963 85.96);
+  --color-old-gold-50: oklch(96.477% 0.02082 88.719);
+  --color-old-gold-100: oklch(91.183% 0.0497 89.297);
+  --color-old-gold-200: oklch(87.279% 0.07069 87.365);
+  --color-old-gold-300: oklch(81.859% 0.09861 87.23);
+  --color-old-gold-400: oklch(77.64% 0.11805 86.715);
+  --color-old-gold-500: oklch(74.584% 0.12963 85.96);
+  --color-old-gold-600: oklch(67.593% 0.12318 84.676);
+  --color-old-gold-700: oklch(56.358% 0.10152 84.719);
+  --color-old-gold-800: oklch(43.244% 0.0759 85.943);
+  --color-old-gold-900: oklch(32.99% 0.05466 85.506);
+  --color-old-gold-950: oklch(24.844% 0.03782 87.13);
+}

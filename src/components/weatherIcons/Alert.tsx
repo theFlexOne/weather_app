@@ -11,8 +11,6 @@ export default function Alert({
   color: string;
   varKey: string;
 }) {
-  console.log("varKey", varKey);
-
   useEffect(() => {
     const propertyName = `--${varKey.replace(/ /g, "-")}-color`;
     document.documentElement.style.setProperty(propertyName, color);

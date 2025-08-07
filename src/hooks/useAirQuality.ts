@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import usePollen from "./usePollen";
-import type { PollenData } from "@/types/mainTypes";
-import type { OpenWeatherMapAirPolution } from "@/types/api/openWeatherMapAirPolution";
+import type { PollenData, UseQueryFetchOptions } from "@/types/mainTypes";
+import type { OpenWeatherMapAirPolution } from "@/types/api/openWeatherMap/openWeatherMapAirPolution";
 
 export default function useAirQuality(
   lat?: number,
-  lon?: number
+  lon?: number,
+  externalSignal?: AbortSignal
 ): {
   airQualityIndex: number;
   pollen: PollenData | null;
@@ -14,29 +15,27 @@ export default function useAirQuality(
   isError: boolean;
   error: unknown;
 } {
-  const { pollen } = usePollen(lat, lon);
-  const { data, isPending, isError, error } =
+  const isAborted = externalSignal?.aborted;
+
+  const { pollen } = usePollen(lat, lon, externalSignal);
+  const { data, isLoading, isError, error } =
     useQuery<OpenWeatherMapAirPolution>({
-      queryKey: ["airQuality", lat, lon],
+      queryKey: ["airQuality"],
       queryFn: ({ signal }: { signal: AbortSignal }) =>
-        fetchAirQuality(lat, lon, signal),
-      enabled: !!lat && !!lon,
+        fetchAirQuality({ lat, lon, signal }),
+      enabled: !!lat && !!lon && !isAborted,
     });
 
   return {
     airQualityIndex: data ? data.list[0].main.aqi : 0,
     pollen,
-    isLoading: isPending,
+    isLoading,
     isError,
     error,
   };
 }
 
-async function fetchAirQuality(
-  lat: number | undefined,
-  lon: number | undefined,
-  signal: AbortSignal
-) {
+async function fetchAirQuality({ lat, lon, signal }: UseQueryFetchOptions) {
   if (!lat || !lon) {
     return;
   }

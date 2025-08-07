@@ -4,7 +4,7 @@ import type {
   SystemOfMeasurement,
   PollenData,
 } from "@/types/mainTypes";
-import { cn, formatTemp, interperetAQI, interpretUVIndex } from "@/utils";
+import { cn, interperetAQI, interpretUVIndex } from "@/utils";
 import Card from "@/components/layout/Card";
 import WeatherConditionIcon from "@/components/layout/WeatherConditionIcon";
 import Skeleton from "@/components/misc/Skeleton";
@@ -23,16 +23,11 @@ export default function CurrentWeather({
   locationAddress,
   weather,
   aqi,
+  pollen,
+  summary,
   refreshWeather,
   unitType = "imperial",
-}: {
-  locationAddress?: LocationAddress;
-  weather: WeatherOverview | null;
-  aqi: number | null;
-  pollen: PollenData | null;
-  refreshWeather: () => void;
-  unitType: SystemOfMeasurement;
-}) {
+}: CurrentWeatherProps) {
   const tempUnit = TEMPERATURE_UNITS[unitType];
   const windUnit = VELOCITY_UNITS[unitType];
   const uvIndex = interpretUVIndex(weather?.current.uvi || 0);
@@ -40,8 +35,8 @@ export default function CurrentWeather({
   const airQuality = interperetAQI(aqi);
 
   return (
-    <Card className="self-start col-span-full w-full flex flex-col">
-      <div className="flex justify-between">
+    <Card className="self-start col-span-full w-full flex flex-col gap-2">
+      <div className="flex justify-between items-center">
         <div className="self-start font-medium">
           {locationAddress ? (
             <div>
@@ -59,6 +54,13 @@ export default function CurrentWeather({
             </>
           )}
         </div>
+        {summary ? (
+          <div className="max-w-[400px] text-center text-dandelion-500/90 p-2 bg-frosty-900/20 rounded-lg text-xl font-medium">
+            <p>{summary}</p>
+          </div>
+        ) : (
+          <Skeleton className="h-16 w-[350px]" />
+        )}
         <div className="text-right flex gap-1">
           <div>
             {weather ? (
@@ -97,7 +99,7 @@ export default function CurrentWeather({
                 </div>
                 <div className="flex justify-center text-start">
                   <p className="text-9xl font-light">
-                    {formatTemp(weather.current.temp)}
+                    {Math.round(weather.current.temp)}
                   </p>
                   <p className="flex items-start mt-2 font-semibold">
                     <span className="text-4xl">°</span>
@@ -262,3 +264,13 @@ function CurrentWeatherDetail({
     </div>
   );
 }
+
+type CurrentWeatherProps = {
+  locationAddress?: LocationAddress;
+  weather: WeatherOverview | null;
+  aqi: number | null;
+  pollen: PollenData | null;
+  summary: string | null;
+  refreshWeather: () => void;
+  unitType: SystemOfMeasurement;
+};

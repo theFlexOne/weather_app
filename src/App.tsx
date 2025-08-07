@@ -5,6 +5,8 @@ import Header from "./components/layout/Header";
 import CurrentWeather from "./components/cards/currentWeather/CurrentWeather";
 import useWeather from "./context/weatherContext/useWeather";
 import HourlyForecast from "./components/cards/hourlyForecast/HourlyForecast";
+import Background from "./components/misc/background/Background";
+import useAIWeatherSummary from "./hooks/useAIWeatherSummary";
 
 function App() {
   const {
@@ -16,6 +18,8 @@ function App() {
     refreshWeather,
   } = useWeather();
 
+  const { summary } = useAIWeatherSummary(weather);
+
   function handleSearch(query: string) {
     console.log(query);
   }
@@ -26,7 +30,8 @@ function App() {
   }, [location, setLocationByUserIp]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-image-day bg-cover bg-fixed text-frosty-100 font-[Montserrat]">
+    <div className="min-h-screen flex flex-col bg-image-day bg-cover bg-fixed text-frosty-100 font-[Montserrat] relative">
+      <Background />
       <Header onSearch={handleSearch} />
       <main className="flex-1 max-w-6xl w-full mx-auto mt-4 px-4">
         <div className="grid grid-cols-8 gap-4 ">
@@ -35,6 +40,7 @@ function App() {
             locationAddress={location?.address}
             aqi={airQualityIndex}
             pollen={pollen}
+            summary={summary}
             refreshWeather={refreshWeather}
             unitType={location?.systemOfMeasurement || "imperial"}
           />

@@ -1,17 +1,25 @@
-import { useRef, useState, useEffect } from "react";
+import { cn } from "@/utils";
+import { useState, useEffect } from "react";
+import type { ClassNameValue } from "tailwind-merge";
 
 export default function DragScrollContainer({
   children,
+  className,
+  ref: containerRef,
+  ...props
 }: {
   children: React.ReactNode;
+  className?: ClassNameValue;
+  ref?: React.RefObject<HTMLDivElement | null>;
+  style?: React.CSSProperties;
+  [key: string]: unknown;
 }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
 
   useEffect(() => {
-    const el = scrollRef.current;
+    const el = containerRef?.current;
     if (!el) return;
 
     const handleWheel = (e: WheelEvent) => {
@@ -22,10 +30,10 @@ export default function DragScrollContainer({
 
     el.addEventListener("wheel", handleWheel, { passive: false });
     return () => el.removeEventListener("wheel", handleWheel);
-  }, []);
+  }, [containerRef]);
 
   const onMouseDown = (e: React.MouseEvent) => {
-    const el = scrollRef.current;
+    const el = containerRef?.current;
     if (!el) return;
 
     setIsDragging(true);
@@ -34,7 +42,7 @@ export default function DragScrollContainer({
   };
 
   const onMouseMove = (e: React.MouseEvent) => {
-    const el = scrollRef.current;
+    const el = containerRef?.current;
     if (!isDragging || !el) return;
 
     e.preventDefault();
@@ -44,7 +52,7 @@ export default function DragScrollContainer({
   };
 
   const onMouseUp = () => {
-    const el = scrollRef.current;
+    const el = containerRef?.current;
     setIsDragging(false);
     if (!el) return;
 
@@ -77,8 +85,11 @@ export default function DragScrollContainer({
 
   return (
     <div
-      ref={scrollRef}
-      className="flex gap-2 overflow-x-scroll cursor-grab active:cursor-grabbing select-none scrollbar-hide"
+      ref={containerRef}
+      className={cn(
+        "overflow-x-scroll cursor-grab active:cursor-grabbing select-none scrollbar-none",
+        className
+      )}
       onMouseDown={onMouseDown}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseUp}
@@ -90,6 +101,7 @@ export default function DragScrollContainer({
         msUserSelect: "none",
         scrollSnapType: "none",
       }}
+      {...props}
     >
       {children}
     </div>

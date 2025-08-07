@@ -1,17 +1,18 @@
 import axios from "axios";
-import type { Data as OneCallData } from "../../types/api/openWeatherMapOneCall";
+import type { Data as OneCallData } from "../../types/api/openWeatherMap/openWeatherMapOneCall";
 import type {
-  TemperatureUnitType,
+  UseQueryFetchOptions,
   WeatherOverview,
 } from "../../types/mainTypes";
 import { buildLocalDateTime } from "../../utils";
+import type { TemperatureUnitType } from "@/types/api/openWeatherMap";
 
-export async function fetchOneCallWeatherData(
-  lat: number,
-  lon: number,
-  units: TemperatureUnitType,
-  signal: AbortSignal
-): Promise<OneCallData | null> {
+export async function fetchOneCallWeatherData({
+  lat,
+  lon,
+  signal,
+  units = "imperial",
+}: UseQueryFetchOptions): Promise<OneCallData | null> {
   if (!lat || !lon) {
     console.error("Missing latitude or longitude");
     return null;
@@ -20,7 +21,7 @@ export async function fetchOneCallWeatherData(
   url.searchParams.set("lat", lat.toString());
   url.searchParams.set("lon", lon.toString());
   url.searchParams.set("appid", import.meta.env.VITE_OPEN_WEATHER_API_KEY);
-  url.searchParams.set("units", units);
+  url.searchParams.set("units", units as TemperatureUnitType);
 
   const response = await axios.get(url.toString(), { signal });
   if (response.status !== 200) {
@@ -33,24 +34,24 @@ export async function fetchOneCallWeatherData(
 
 export function formatOneCallWeatherData(
   data: OneCallData,
-  timeZone: string
+  timezone: string
 ): WeatherOverview {
   const overview: Record<string, unknown> | null = data;
   if (overview && data) {
     (overview.current as Record<string, unknown>).dt = buildLocalDateTime(
-      timeZone,
+      timezone,
       data.current.dt
     );
     (overview.daily as Record<string, unknown>[]).forEach(
       (day: Record<string, unknown>) => {
-        day.dt = buildLocalDateTime(timeZone, day.dt as number);
+        day.dt = buildLocalDateTime(timezone, day.dt as number);
       }
     );
     (overview.hourly as Record<string, unknown>[]).forEach((hour) => {
-      hour.dt = buildLocalDateTime(timeZone, hour.dt as number);
+      hour.dt = buildLocalDateTime(timezone, hour.dt as number);
     });
     (overview.minutely as Record<string, unknown>[]).forEach((minute) => {
-      minute.dt = buildLocalDateTime(timeZone, minute.dt as number);
+      minute.dt = buildLocalDateTime(timezone, minute.dt as number);
     });
   }
   return overview as WeatherOverview;
